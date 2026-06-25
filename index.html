@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 04 — Compliance Readiness | CEO Table Resource Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--pd:#3C3489;--pm:#6B68B8;--p:#9895D3;--pl:#EEEDFE;--g:#D09963;--gl:#FAF3E8;--gd:#A8742D;--w:#FFFFFF;--off:#F8F7FF;--ch:#2D2B3D;--gr:#6B6B8A;--lgt:#E8E7F5;--grn:#0F6E56;--grnl:#E1F5EE;--red:#B03030;--redl:#FFF0F0;--amb:#C07820;--ambl:#FFF5E0;--fd:'Playfair Display',serif;--fb:'DM Sans',sans-serif;--r:12px;--rs:8px;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}body{font-family:var(--fb);background:var(--off);color:var(--ch);line-height:1.65;}
+.bar{position:sticky;top:0;z-index:200;background:var(--pd);padding:.65rem 2rem;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px rgba(60,52,137,.4);}
+.bar-brand{font-family:var(--fd);font-style:italic;color:var(--w);font-size:1rem;}.bar-brand span{color:var(--g);}
+.bar-r{display:flex;align-items:center;gap:.65rem;}
+.bar-prog{background:rgba(255,255,255,.1);border-radius:20px;padding:.28rem .8rem;font-size:.72rem;color:var(--w);font-weight:500;}.bar-prog strong{color:var(--g);}
+.btn-pdf{background:var(--g);color:var(--pd);border:none;border-radius:var(--rs);padding:.38rem .85rem;font-family:var(--fb);font-size:.74rem;font-weight:600;cursor:pointer;}.btn-pdf:hover{background:var(--gd);color:var(--w);}
+.hero{background:linear-gradient(135deg,var(--pd) 0%,var(--pm) 55%,var(--p) 100%);padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(208,153,99,.18) 0%,transparent 70%);pointer-events:none;}
+.h-eye{font-size:.67rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--g);margin-bottom:.55rem;}
+.h-title{font-family:var(--fd);font-style:italic;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--w);line-height:1.2;margin-bottom:.55rem;}.h-title em{font-style:normal;color:var(--g);}
+.h-sub{font-size:.88rem;color:rgba(255,255,255,.7);max-width:520px;margin:0 auto 1.75rem;line-height:1.7;}
+.op-wrap{max-width:420px;margin:0 auto;}.op-row{display:flex;justify-content:space-between;font-size:.72rem;color:rgba(255,255,255,.6);margin-bottom:.4rem;}.op-row strong{color:var(--g);}
+.op-track{height:5px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;}.op-fill{height:100%;background:linear-gradient(90deg,var(--g),#F0C080);border-radius:10px;transition:width .5s;width:0%;}
+.nav-tabs{background:var(--w);border-bottom:2px solid var(--lgt);display:flex;overflow-x:auto;padding:0 1.5rem;position:sticky;top:52px;z-index:100;}
+.nav-tab{flex-shrink:0;padding:.85rem 1.1rem;font-size:.78rem;font-weight:500;color:var(--gr);border-bottom:2.5px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:.4rem;}
+.nav-tab:hover{color:var(--pd);}.nav-tab.active{color:var(--pd);border-bottom-color:var(--pd);font-weight:600;}
+.nt-num{width:18px;height:18px;border-radius:50%;background:var(--pl);color:var(--pd);font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem;}.panel{display:none;}.panel.active{display:block;}
+.rc{background:var(--w);border-radius:var(--r);border:1px solid var(--lgt);box-shadow:0 2px 12px rgba(60,52,137,.06);margin-bottom:2rem;overflow:hidden;}
+.rch{background:var(--pl);padding:1.1rem 1.5rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--lgt);}
+.rch-eye{font-size:.62rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--p);margin-bottom:3px;}
+.rch-title{font-family:var(--fd);font-size:1.2rem;font-weight:600;color:var(--pd);}
+.rch-desc{font-size:.82rem;color:var(--gr);margin-top:4px;line-height:1.5;}
+.rch-tag{flex-shrink:0;font-size:.62rem;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--grnl);color:var(--grn);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;}
+.lav{background:var(--pl);padding:.5rem 1.5rem;font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pd);border-top:1px solid var(--lgt);}
+.rcb{padding:1.5rem;}
+.callout{border:1.5px solid var(--g);border-radius:var(--rs);background:var(--gl);padding:.85rem 1.1rem;margin-bottom:1.1rem;}
+.cl{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);margin-bottom:3px;}
+.callout p{font-size:.83rem;color:var(--gd);line-height:1.6;}
+.quote{background:var(--pd);border-radius:var(--rs);padding:1rem 1.25rem;margin-bottom:1.1rem;}
+.quote p{font-family:var(--fd);font-style:italic;color:var(--w);font-size:.9rem;line-height:1.6;}
+.qa{margin-top:.38rem;font-size:.63rem;color:var(--g);font-weight:600;}
+.fg{margin-bottom:1rem;}.fl{font-size:.66rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--p);display:block;margin-bottom:.35rem;}
+.fi,.ta{width:100%;border:1.5px solid var(--lgt);border-radius:var(--rs);padding:.5rem .8rem;font-family:var(--fb);font-size:.85rem;color:var(--ch);background:var(--off);outline:none;transition:all .2s;}
+.fi:focus,.ta:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(152,149,211,.14);background:var(--w);}
+.fi::placeholder,.ta::placeholder{color:#C0BEE0;}.ta{resize:vertical;min-height:52px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;}
+/* status rows */
+.chk-row{display:flex;align-items:flex-start;gap:.75rem;padding:.65rem .75rem;border-bottom:1px solid var(--lgt);}
+.chk-row:last-child{border-bottom:none;}
+.chk-row:nth-child(even){background:rgba(152,149,211,.04);}
+.chk-cb{display:none;}.chk-box{width:20px;height:20px;border:2px solid var(--p);border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--w);flex-shrink:0;margin-top:2px;transition:all .2s;}
+.chk-cb:checked+.chk-box{background:var(--p);border-color:var(--p);}.chk-cb:checked+.chk-box::after{content:'✓';color:#fff;font-size:12px;font-weight:700;}
+.chk-label{flex:1;}.cl-main{font-size:.85rem;font-weight:500;}.cl-sub{font-size:.76rem;color:var(--gr);line-height:1.4;}
+.chk-status{flex-shrink:0;}
+/* traffic light */
+.tl-btn{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;margin-left:3px;}
+.tl-r{border-color:var(--red);color:var(--red);}.tl-r.sel{background:var(--red);color:var(--w);}
+.tl-a{border-color:var(--amb);color:var(--amb);}.tl-a.sel{background:var(--amb);color:var(--w);}
+.tl-g{border-color:var(--grn);color:var(--grn);}.tl-g.sel{background:var(--grn);color:var(--w);}
+/* audit sections */
+.audit-section{border:1px solid var(--lgt);border-radius:var(--rs);overflow:hidden;margin-bottom:1.25rem;}
+.audit-section-hdr{background:var(--pd);padding:.65rem 1rem;display:flex;align-items:center;justify-content:space-between;}
+.ash-title{font-size:.88rem;font-weight:600;color:var(--w);}
+.ash-score{font-size:.78rem;color:var(--g);font-weight:600;}
+/* calendar grid */
+.cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:1.25rem;}
+.cal-item{background:var(--off);border-radius:var(--rs);padding:.75rem;border:1px solid var(--lgt);}
+.cal-month{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pd);margin-bottom:.4rem;}
+.cal-item textarea{width:100%;border:none;background:transparent;font-family:var(--fb);font-size:.78rem;color:var(--ch);resize:none;outline:none;min-height:48px;}
+.cal-item textarea::placeholder{color:#C0BEE0;}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--grn);color:var(--w);font-size:.78rem;font-weight:600;padding:.55rem 1.1rem;border-radius:20px;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;z-index:999;}.toast.show{opacity:1;transform:translateY(0);}
+footer{background:var(--pd);text-align:center;padding:1.1rem;font-size:.7rem;color:rgba(255,255,255,.4);}footer a{color:var(--g);text-decoration:none;}
+@media print{.bar,.nav-tabs,.btn-pdf,.toast{display:none!important;}.panel{display:block!important;}.hero{background:var(--pd)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+@media(max-width:580px){.two,.three,.cal-grid{grid-template-columns:1fr;}.wrap{padding:1.25rem 1rem 3rem;}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-brand">Consulting with <span>AJR</span></div>
+  <div class="bar-r">
+    <div class="bar-prog">Progress: <strong id="hdr-pct">0%</strong></div>
+    <button class="btn-pdf" onclick="window.print()">⬇ Save PDF</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="h-eye">CEO Table · Resource Library · Section 04</div>
+  <h1 class="h-title">Compliance <em>Readiness</em></h1>
+  <p class="h-sub">DHS/licensing checklist, STARS prep guide, and compliance audit tools. You should be inspection-ready every day — not just when the inspector is in the parking lot.</p>
+  <div class="op-wrap">
+    <div class="op-row"><span>Section completion</span><strong id="op-count">0 of 3 resources</strong></div>
+    <div class="op-track"><div class="op-fill" id="op-fill"></div></div>
+  </div>
+</section>
+
+<nav class="nav-tabs">
+  <div class="nav-tab active" onclick="show(0)"><span class="nt-num">1</span>Licensing Self-Audit</div>
+  <div class="nav-tab" onclick="show(1)"><span class="nt-num">2</span>STARS / Quality Prep Guide</div>
+  <div class="nav-tab" onclick="show(2)"><span class="nt-num">3</span>Compliance Calendar</div>
+</nav>
+
+<main class="wrap">
+
+<!-- RESOURCE 1: LICENSING SELF-AUDIT -->
+<div class="panel active" id="p0">
+<div class="rc">
+  <div class="rch">
+    <div><div class="rch-eye">Resource 4.1 · Compliance Readiness</div><div class="rch-title">Licensing Self-Audit Checklist</div><div class="rch-desc">Conduct your own internal inspection before the state does. Find your gaps first. Fix them before they cost you.</div></div>
+    <div class="rch-tag">Monthly</div>
+  </div>
+  <div class="rcb">
+    <div class="quote"><p>"The licensing visit that shuts a program down is never a surprise to everyone. The owner just wasn't doing their own inspections first. Be the strictest inspector your program ever sees."</p><div class="qa">— Aliya Johnson-Roberts, AJR Consulting</div></div>
+    <div class="callout"><div class="cl">How to use this checklist</div><p>Use the traffic light system: click <strong style="color:var(--grn);">G</strong> (Green = in compliance), <strong style="color:var(--amb);">A</strong> (Amber = needs attention soon), or <strong style="color:var(--red);">R</strong> (Red = out of compliance — act immediately). Any Red item is an action item before you close this page.</p></div>
+
+    <div class="fg"><label class="fl">Audit date</label><input class="fi" type="text" placeholder="e.g. July 7, 2026" data-key="la-date" style="max-width:200px;"></div>
+
+    <!-- Staff Files -->
+    <div class="audit-section">
+      <div class="audit-section-hdr"><div class="ash-title">📁 Staff Files</div><div class="ash-score" id="sf-score">—</div></div>
+      <div id="sf-items"></div>
+    </div>
+
+    <!-- Child Files -->
+    <div class="audit-section">
+      <div class="audit-section-hdr"><div class="ash-title">👶 Child Files</div><div class="ash-score" id="cf-score">—</div></div>
+      <div id="cf-items"></div>
+    </div>
+
+    <!-- Physical Environment -->
+    <div class="audit-section">
+      <div class="audit-section-hdr"><div class="ash-title">🏠 Physical Environment + Safety</div><div class="ash-score" id="pe-score">—</div></div>
+      <div id="pe-items"></div>
+    </div>
+
+    <!-- Health + Nutrition -->
+    <div class="audit-section">
+      <div class="audit-section-hdr"><div class="ash-title">🍎 Health + Nutrition</div><div class="ash-score" id="hn-score">—</div></div>
+      <div id="hn-items"></div>
+    </div>
+
+    <!-- Staffing + Supervision -->
+    <div class="audit-section">
+      <div class="audit-section-hdr"><div class="ash-title">👥 Staffing + Supervision</div><div class="ash-score" id="ss-score">—</div></div>
+      <div id="ss-items"></div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Audit Action Plan</div>
+    <div class="fg"><label class="fl">Red items I found — what I'm doing about each one (by this week)</label><textarea class="ta" style="min-height:80px;" placeholder="List each Red item and your specific action: e.g. Staff file for [name] missing CPR cert — scheduled renewal for July 10. Child file for [name] missing immunization record — called family, email follow-up sent today." data-key="la-reds"></textarea></div>
+    <div class="fg"><label class="fl">Amber items — my plan to bring these to Green this month</label><textarea class="ta" placeholder="What needs attention but isn't yet critical? What's your timeline?" data-key="la-ambers"></textarea></div>
+    <div class="fg"><label class="fl">My next self-audit date</label><input class="fi" type="text" placeholder="Schedule it now — first Monday of next month" data-key="la-next"></div>
+  </div>
+</div>
+</div>
+
+<!-- RESOURCE 2: STARS / QUALITY PREP -->
+<div class="panel" id="p1">
+<div class="rc">
+  <div class="rch">
+    <div><div class="rch-eye">Resource 4.2 · Compliance Readiness</div><div class="rch-title">Quality Rating Prep Guide (STARS / QRIS)</div><div class="rch-desc">Map your current quality rating, identify your gaps to the next level, and build your upgrade plan. A higher rating means more funding and more families.</div></div>
+    <div class="rch-tag">Quarterly</div>
+  </div>
+  <div class="rcb">
+    <div class="quote"><p>"Every STARS level you move up is more money per child, per day. That is not a compliance trophy — that is a revenue strategy."</p><div class="qa">— Aliya Johnson-Roberts, AJR Consulting</div></div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Your Current Quality Rating Profile</div>
+    <div class="three"><div class="fg" style="margin:0;"><label class="fl">My state's quality system name</label><input class="fi" type="text" placeholder="e.g. Keystone STARS, EXCELS" data-key="qr-system"></div><div class="fg" style="margin:0;"><label class="fl">My current rating level</label><input class="fi" type="text" placeholder="e.g. STAR 3 / Level 3" data-key="qr-current"></div><div class="fg" style="margin:0;"><label class="fl">Target rating level</label><input class="fi" type="text" placeholder="e.g. STAR 4 / Level 4" data-key="qr-target"></div></div>
+    <div class="two"><div class="fg"><label class="fl">Current add-on payment per child/day at my rating $</label><input class="fi" type="number" placeholder="e.g. 0.75" data-key="qr-current-pay"></div><div class="fg"><label class="fl">Add-on payment at target rating $</label><input class="fi" type="number" placeholder="e.g. 1.50" data-key="qr-target-pay"></div></div>
+    <div class="fg"><label class="fl">Children on subsidy (who generate the add-on)</label><input class="fi" type="number" placeholder="e.g. 28" id="qr-kids" oninput="calcQRUpside()"></div>
+    <div style="background:var(--pd);border-radius:var(--rs);padding:1rem 1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;">
+      <div style="text-align:center;"><div style="font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.25rem;">Daily Revenue Gain at Target Rating</div><div style="font-family:var(--fd);font-size:1.6rem;font-weight:700;color:var(--g);" id="qr-daily">$—</div></div>
+      <div style="text-align:center;"><div style="font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.25rem;">Annual Revenue Gain</div><div style="font-family:var(--fd);font-size:1.6rem;font-weight:700;color:var(--g);" id="qr-annual">$—</div></div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Gap Analysis — What Does the Next Level Require?</div>
+    <div class="callout"><div class="cl">How to use this section</div><p>Contact your state's QRIS office, CCR&R, or ELRC to get the exact requirements for your target rating level. List each requirement below and rate your current status. This becomes your upgrade roadmap.</p></div>
+
+    <div style="display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.25rem;" id="qr-reqs">
+      <div style="background:var(--off);border-radius:var(--rs);padding:.85rem;border:1px solid var(--lgt);">
+        <div class="two" style="gap:.65rem;"><div class="fg" style="margin:0;"><label class="fl">Requirement area</label><input class="fi" type="text" placeholder="e.g. Staff Credentials — Lead Teacher must hold CDA" data-key="qr-req1"></div><div class="fg" style="margin:0;"><label class="fl">My current status</label><select class="fi" style="padding:.4rem .6rem;font-size:.82rem;" data-key="qr-s1"><option value="">Select</option><option>✅ Met</option><option>🔄 In Progress</option><option>❌ Not Yet Started</option></select></div></div>
+      </div>
+      <div style="background:var(--off);border-radius:var(--rs);padding:.85rem;border:1px solid var(--lgt);">
+        <div class="two" style="gap:.65rem;"><div class="fg" style="margin:0;"><label class="fl">Requirement area</label><input class="fi" type="text" placeholder="e.g. Environment Rating Scale (ERS) score of 5.0+" data-key="qr-req2"></div><div class="fg" style="margin:0;"><label class="fl">My current status</label><select class="fi" style="padding:.4rem .6rem;font-size:.82rem;" data-key="qr-s2"><option value="">Select</option><option>✅ Met</option><option>🔄 In Progress</option><option>❌ Not Yet Started</option></select></div></div>
+      </div>
+      <div style="background:var(--off);border-radius:var(--rs);padding:.85rem;border:1px solid var(--lgt);">
+        <div class="two" style="gap:.65rem;"><div class="fg" style="margin:0;"><label class="fl">Requirement area</label><input class="fi" type="text" placeholder="e.g. Director credential / Director qualified documentation" data-key="qr-req3"></div><div class="fg" style="margin:0;"><label class="fl">My current status</label><select class="fi" style="padding:.4rem .6rem;font-size:.82rem;" data-key="qr-s3"><option value="">Select</option><option>✅ Met</option><option>🔄 In Progress</option><option>❌ Not Yet Started</option></select></div></div>
+      </div>
+      <div style="background:var(--off);border-radius:var(--rs);padding:.85rem;border:1px solid var(--lgt);">
+        <div class="two" style="gap:.65rem;"><div class="fg" style="margin:0;"><label class="fl">Requirement area</label><input class="fi" type="text" placeholder="e.g. Annual staff professional development hours" data-key="qr-req4"></div><div class="fg" style="margin:0;"><label class="fl">My current status</label><select class="fi" style="padding:.4rem .6rem;font-size:.82rem;" data-key="qr-s4"><option value="">Select</option><option>✅ Met</option><option>🔄 In Progress</option><option>❌ Not Yet Started</option></select></div></div>
+      </div>
+      <div style="background:var(--off);border-radius:var(--rs);padding:.85rem;border:1px solid var(--lgt);">
+        <div class="two" style="gap:.65rem;"><div class="fg" style="margin:0;"><label class="fl">Requirement area</label><input class="fi" type="text" placeholder="e.g. Family engagement documentation" data-key="qr-req5"></div><div class="fg" style="margin:0;"><label class="fl">My current status</label><select class="fi" style="padding:.4rem .6rem;font-size:.82rem;" data-key="qr-s5"><option value="">Select</option><option>✅ Met</option><option>🔄 In Progress</option><option>❌ Not Yet Started</option></select></div></div>
+      </div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">My Rating Upgrade Timeline</div>
+    <div class="fg"><label class="fl">My target date to achieve the next rating level</label><input class="fi" type="text" placeholder="e.g. December 2026" data-key="qr-timeline"></div>
+    <div class="fg"><label class="fl">My biggest barrier to moving up — what is actually in the way?</label><textarea class="ta" placeholder="Be honest. Is it staff credentials? ERS scores? Time? Budget? Knowing the real barrier is the first step to removing it." data-key="qr-barrier"></textarea></div>
+    <div class="fg"><label class="fl">Who is supporting me through this process? (QRIS coordinator, CCR&R, TA specialist)</label><textarea class="ta" placeholder="Name the person and organization. If you don't have support yet, write 'I will contact [agency] by [date].'" data-key="qr-support"></textarea></div>
+    <div class="fg"><label class="fl">My next concrete action step and deadline</label><input class="fi" type="text" placeholder="e.g. Submit ERS assessment request to my ELRC by July 15, 2026" data-key="qr-next"></div>
+  </div>
+</div>
+</div>
+
+<!-- RESOURCE 3: COMPLIANCE CALENDAR -->
+<div class="panel" id="p2">
+<div class="rc">
+  <div class="rch">
+    <div><div class="rch-eye">Resource 4.3 · Compliance Readiness</div><div class="rch-title">Annual Compliance Calendar</div><div class="rch-desc">Map every recurring compliance deadline across 12 months. Know what's coming before it's overdue.</div></div>
+    <div class="rch-tag">Annual</div>
+  </div>
+  <div class="rcb">
+    <div class="quote"><p>"Compliance violations almost never come from not knowing the rule. They come from not tracking the deadline. This calendar fixes that."</p><div class="qa">— Aliya Johnson-Roberts, AJR Consulting</div></div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Monthly Compliance Tasks — Customize for Your State + Program</div>
+    <div class="callout"><div class="cl">How to build your calendar</div><p>Fill in every recurring compliance task below — when it's due, what exactly needs to happen, and who is responsible. Then add reminder dates to your phone or calendar. These are minimum monthly entries. Your state may have additional specific deadlines.</p></div>
+
+    <div class="cal-grid">
+      <div class="cal-item"><div class="cal-month">July</div><textarea placeholder="Fire drill · Staff training hours check · CACFP menu review · Summer enrollment verify..." data-key="cal-jul"></textarea></div>
+      <div class="cal-item"><div class="cal-month">August</div><textarea placeholder="Pre-K year start readiness · Staff clearances review · Child files audit · Emergency plan update..." data-key="cal-aug"></textarea></div>
+      <div class="cal-item"><div class="cal-month">September</div><textarea placeholder="Fire drill · Immunization records update · CPR/First Aid renewal check · Staff PD hours review..." data-key="cal-sep"></textarea></div>
+      <div class="cal-item"><div class="cal-month">October</div><textarea placeholder="Fire Safety month activities · Health and safety inspection · CACFP audit prep..." data-key="cal-oct"></textarea></div>
+      <div class="cal-item"><div class="cal-month">November</div><textarea placeholder="Fire drill · Staff evaluation cycle · Annual review of family handbook..." data-key="cal-nov"></textarea></div>
+      <div class="cal-item"><div class="cal-month">December</div><textarea placeholder="Year-end staff file audit · License renewal check · Emergency contact updates · PD hour totals..." data-key="cal-dec"></textarea></div>
+      <div class="cal-item"><div class="cal-month">January</div><textarea placeholder="New year staff policy acknowledgments · License renewal (if due) · Fire drill · CACFP review..." data-key="cal-jan"></textarea></div>
+      <div class="cal-item"><div class="cal-month">February</div><textarea placeholder="Mid-year child file review · CPR renewal check · Staff clearance renewal tracker update..." data-key="cal-feb"></textarea></div>
+      <div class="cal-item"><div class="cal-month">March</div><textarea placeholder="Fire drill · Spring enrollment push · Immunization compliance check · STARS documentation update..." data-key="cal-mar"></textarea></div>
+      <div class="cal-item"><div class="cal-month">April</div><textarea placeholder="Fire Safety month prep · Annual staff evaluations begin · Re-enrollment season opens · ERS prep..." data-key="cal-apr"></textarea></div>
+      <div class="cal-item"><div class="cal-month">May</div><textarea placeholder="Fire drill · Summer program planning · Staff appreciation week · All training hours due check..." data-key="cal-may"></textarea></div>
+      <div class="cal-item"><div class="cal-month">June</div><textarea placeholder="End of program year close-out · Staff file annual audit · Child transition records · PD completion..." data-key="cal-jun"></textarea></div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">Always-On Compliance Requirements (Monthly Every Month)</div>
+    <div style="display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.25rem;">
+      <div class="chk-row"><input type="checkbox" class="chk-cb" id="cc1" onchange="save()"><label class="chk-box" for="cc1"></label><div class="chk-label"><div class="cl-main">Child-to-staff ratios maintained every room every day</div><div class="cl-sub">Non-negotiable. Document ratio checks daily.</div></div></div>
+      <div class="chk-row"><input type="checkbox" class="chk-cb" id="cc2" onchange="save()"><label class="chk-box" for="cc2"></label><div class="chk-label"><div class="cl-main">Daily sign-in / sign-out sheets completed for every child</div></div></div>
+      <div class="chk-row"><input type="checkbox" class="chk-cb" id="cc3" onchange="save()"><label class="chk-box" for="cc3"></label><div class="chk-label"><div class="cl-main">Incident and accident reports filed same day</div><div class="cl-sub">Delayed incident reports are a frequent violation. Same day means same day.</div></div></div>
+      <div class="chk-row"><input type="checkbox" class="chk-cb" id="cc4" onchange="save()"><label class="chk-box" for="cc4"></label><div class="chk-label"><div class="cl-main">CACFP meal counts recorded daily (if participating)</div></div></div>
+      <div class="chk-row"><input type="checkbox" class="chk-cb" id="cc5" onchange="save()"><label class="chk-box" for="cc5"></label><div class="chk-label"><div class="cl-main">Medications administered per policy with parent authorization on file</div></div></div>
+      <div class="chk-row"><input type="checkbox" class="chk-cb" id="cc6" onchange="save()"><label class="chk-box" for="cc6"></label><div class="chk-label"><div class="cl-main">Any suspected child abuse reported to the state hotline within required timeframe</div><div class="cl-sub">Know your state's mandatory reporting requirements and timeline.</div></div></div>
+    </div>
+
+    <div class="lav" style="margin:0 -1.5rem 1.25rem;padding-left:1.5rem;">My Compliance Gaps Right Now</div>
+    <div class="fg"><label class="fl">Compliance items I know are currently out of order</label><textarea class="ta" style="min-height:70px;" placeholder="Be honest. No one is grading this — it's yours. Name what you know is not right and what you'll do about it by when." data-key="cc-gaps"></textarea></div>
+    <div class="fg"><label class="fl">My compliance support resources (licensing consultant, TA specialist, state agency contact)</label><textarea class="ta" placeholder="Who can I call when I have a compliance question? Name and number." data-key="cc-support"></textarea></div>
+  </div>
+</div>
+</div>
+
+</main>
+<footer>CEO Table Membership · Resource Library · Section 04 · <a href="https://consultingwithajr.com">consultingwithajr.com</a> · © 2026 AJR Consulting</footer>
+<div class="toast" id="toast">✓ Progress saved</div>
+
+<script>
+const AUDIT_DATA = {
+  sf: {label:'Staff Files', items:['All clearances current (background check, child abuse, FBI fingerprinting)','CPR / First Aid certification current for every staff member','Health statement on file and current','TB test or health screening on file','I-9 and employment eligibility documents completed','Signed copy of staff handbook and policies','Emergency contact information on file','Documentation of all completed training hours']},
+  cf: {label:'Child Files', items:['Current enrollment form signed by parent/guardian','Emergency contact list current','Immunization records on file and up to date','Authorization to administer medication (if applicable)','Transportation release / dismissal authorization','Medical action plan (for children with known health conditions)','Parent handbook signed','Custody / court order documentation (if applicable)']},
+  pe: {label:'Physical Environment', items:['All exits clearly marked and unobstructed','Fire extinguishers inspected and accessible','Smoke detectors tested and functional','First aid kit stocked and accessible (not locked)','No hazardous materials accessible to children','Outdoor play area inspected — no broken equipment or hazards','Cleaning supplies stored out of children\'s reach','Emergency evacuation plan posted in every room']},
+  hn: {label:'Health + Nutrition', items:['Current menu posted and matches what is actually served','CACFP meal counts recorded daily (if participating)','Allergies documented and posted in kitchen + classrooms','Medications stored properly (locked, with parent authorization)','Handwashing procedures posted and practiced','Illness exclusion policy posted and enforced','Daily health check documented at arrival']},
+  ss: {label:'Staffing', items:['Child-to-staff ratios met in all rooms at all times','Staff schedules account for all coverage needs','A director or qualified substitute is present whenever program is open','Staff are in visual and auditory range of children at all times','Substitute system documented (who covers and how)','Lead staff have required credentials for their role and age group served']}
+};
+
+function buildAudit(){
+  Object.entries(AUDIT_DATA).forEach(([key,data])=>{
+    const container = document.getElementById(key+'-items');
+    if(!container) return;
+    data.items.forEach((item,i)=>{
+      const row = document.createElement('div');
+      row.className = 'chk-row';
+      row.innerHTML = `<div class="chk-label"><div class="cl-main">${item}</div></div><div class="chk-status" style="display:flex;align-items:center;gap:2px;">`+
+        ['R','A','G'].map(c=>`<button class="tl-btn tl-${c.toLowerCase()}" onclick="setTL('${key}',${i},'${c}',this)">${c}</button>`).join('')+`</div>`;
+      container.appendChild(row);
+    });
+  });
+}
+
+const tlState = {};
+function setTL(key,idx,color,btn){
+  const k = key+'_'+idx;
+  tlState[k] = color;
+  // reset siblings
+  btn.parentElement.querySelectorAll('.tl-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  updateSectionScore(key);
+  localStorage.setItem('ajr-s04-tl',JSON.stringify(tlState));
+  save();
+}
+function updateSectionScore(key){
+  const data = AUDIT_DATA[key];
+  let g=0,a=0,r=0;
+  data.items.forEach((_,i)=>{
+    const v = tlState[key+'_'+i];
+    if(v==='G') g++; else if(v==='A') a++; else if(v==='R') r++;
+  });
+  const el = document.getElementById(key+'-score');
+  if(el){
+    const total = g+a+r;
+    if(total===0){el.textContent='—';return;}
+    el.textContent = r>0?`🔴 ${r} Red · ${a} Amber · ${g} Green`:a>0?`🟡 ${a} Amber · ${g} Green`:`✅ All Green`;
+  }
+}
+function loadTL(){
+  try{
+    const s=JSON.parse(localStorage.getItem('ajr-s04-tl')||'{}');
+    Object.entries(s).forEach(([k,v])=>{
+      const [key,...rest]=k.split('_'); const idx=parseInt(rest.join('_'));
+      tlState[k]=v;
+      const container=document.getElementById(key+'-items');
+      if(!container)return;
+      const rows=container.querySelectorAll('.chk-row');
+      if(rows[idx]){
+        const btn=rows[idx].querySelector('.tl-'+v.toLowerCase());
+        if(btn) btn.classList.add('sel');
+      }
+    });
+    Object.keys(AUDIT_DATA).forEach(k=>updateSectionScore(k));
+  }catch(e){}
+}
+
+function calcQRUpside(){
+  const curr=parseFloat(document.querySelector('[data-key="qr-current-pay"]')?.value)||0;
+  const tgt=parseFloat(document.querySelector('[data-key="qr-target-pay"]')?.value)||0;
+  const kids=parseFloat(document.getElementById('qr-kids')?.value)||0;
+  const diff=tgt-curr;
+  if(diff<=0||!kids){document.getElementById('qr-daily').textContent='$—';document.getElementById('qr-annual').textContent='$—';return;}
+  const daily=diff*kids;
+  const annual=daily*260;
+  document.getElementById('qr-daily').textContent='$'+daily.toFixed(2)+'/day';
+  document.getElementById('qr-annual').textContent='$'+Math.round(annual).toLocaleString()+'/yr';
+}
+
+function show(i){
+  document.querySelectorAll('.panel').forEach((p,n)=>p.classList.toggle('active',n===i));
+  document.querySelectorAll('.nav-tab').forEach((t,n)=>t.classList.toggle('active',n===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateProg(){
+  const keys=['la-reds','qr-next','cc-gaps'];
+  let done=keys.filter(k=>{const el=document.querySelector(`[data-key="${k}"]`);return el&&el.value.trim();}).length;
+  const pct=Math.round(done/3*100);
+  document.getElementById('op-fill').style.width=pct+'%';
+  document.getElementById('op-count').textContent=done+' of 3 resources';
+  document.getElementById('hdr-pct').textContent=pct+'%';
+}
+let st;
+function save(){
+  clearTimeout(st);st=setTimeout(()=>{
+    const s={};
+    document.querySelectorAll('[data-key]').forEach(el=>s[el.dataset.key]=el.value);
+    document.querySelectorAll('input[type=checkbox]').forEach(cb=>s[cb.id]=cb.checked);
+    localStorage.setItem('ajr-s04',JSON.stringify(s));
+    const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);
+    updateProg();
+  },500);
+}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem('ajr-s04')||'{}');
+    Object.entries(s).forEach(([k,v])=>{
+      const el=document.querySelector(`[data-key="${k}"]`)||document.getElementById(k);
+      if(!el)return;
+      if(el.type==='checkbox') el.checked=v; else el.value=v;
+    });
+    updateProg();
+  }catch(e){}
+}
+document.querySelectorAll('[data-key],input[type=checkbox]').forEach(el=>el.addEventListener('input',save));
+document.querySelectorAll('[data-key]').forEach(el=>el.addEventListener('input',()=>{if(el.dataset.key?.startsWith('qr-')) calcQRUpside();}));
+buildAudit();load();loadTL();
+</script>
+</body>
+</html>
